@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한로로 (HANRORO) | ARCHIVE - 유튜브 영상 모음</title>
+  <meta name="description" content="아티스트 한로로(HANRORO)의 뮤직비디오, 라이브 무대, 페스티벌 및 인터뷰 영상 아카이브">
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-gradient-overlay"></div>
+  <div class="ambient-light light-1"></div>
+  <div class="ambient-light light-2"></div>
+  <div class="ambient-light light-3"></div>
+
+  <!-- Header & Navigation Bar -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <span class="logo-mark"><i class="fa-solid fa-compact-disc rotate-icon"></i></span>
+        <span class="logo-text">HANRORO <span class="logo-sub">ARCHIVE</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-category="all">
+          <i class="fa-solid fa-border-all"></i> 전체
+        </button>
+        <button class="nav-btn" data-category="mv">
+          <i class="fa-solid fa-clapperboard"></i> 뮤직비디오
+        </button>
+        <button class="nav-btn" data-category="live">
+          <i class="fa-solid fa-microphone-lines"></i> 라이브 & 무대
+        </button>
+        <button class="nav-btn" data-category="interview">
+          <i class="fa-solid fa-comments"></i> 비하인드 & 인터뷰
+        </button>
+        <button class="nav-btn" data-category="favorites">
+          <i class="fa-solid fa-heart text-danger"></i> 즐겨찾기 <span class="fav-count" id="favCount">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="openAddModalBtn">
+          <i class="fa-solid fa-plus"></i> 영상 추가
+        </button>
+        <a href="https://www.youtube.com/@hanroro6055" target="_blank" rel="noopener noreferrer" class="btn btn-yt">
+          <i class="fa-brands fa-youtube"></i> 공식 채널
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Banner Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="badge badge-accent"><i class="fa-solid fa-sparkles"></i> INDIE ROCK & POP</span>
+            <h1 class="hero-title">한로로 <span class="en-title">HANRORO</span></h1>
+            <p class="hero-desc">
+              청춘의 찬란함과 번민, 주저앉고 싶을 때 다시 일으켜 세우는 솔직하고 깊은 문장들.<br>
+              싱어송라이터 한로로의 공식 MV부터 감동적인 페스티벌 라이브 무대까지 모아보세요.
+            </p>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-val" id="totalVideosCount">0</span>
+                <span class="stat-lbl">수록 영상</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val">2022.03</span>
+                <span class="stat-lbl">데뷔 ('입춘')</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val">2nd EP</span>
+                <span class="stat-lbl">최신 앨범 [집]</span>
+              </div>
+            </div>
+
+            <div class="hero-buttons">
+              <button class="btn btn-lg btn-gradient" id="heroPlayBtn">
+                <i class="fa-solid fa-play"></i> 대표곡 '입춘' 재생
+              </button>
+              <button class="btn btn-lg btn-glass" id="heroLyricsBtn">
+                <i class="fa-solid fa-scroll"></i> 대표곡 가사 보기
+              </button>
+            </div>
+          </div>
+          <div class="hero-image-wrap">
+            <div class="hero-img-box">
+              <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Music mood" class="hero-img">
+              <div class="hero-img-glass-overlay">
+                <div class="now-playing-pill">
+                  <div class="sound-wave">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <span>NOW ARCHIVING: <strong>입춘, 비틀비틀, 놀이터, 거울, 집</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Control Bar -->
+    <section class="controls-section">
+      <div class="container">
+        <div class="controls-wrapper">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="곡명, 공연 이름, 키워드 검색... (예: 입춘, 펜타포트, 온스테이지)">
+            <button class="clear-search-btn" id="clearSearchBtn" style="display:none;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="controls-right">
+            <!-- Tag Filter Pills -->
+            <div class="quick-tags">
+              <span class="tag-pill active" data-tag="all">전체 태그</span>
+              <span class="tag-pill" data-tag="입춘">#입춘</span>
+              <span class="tag-pill" data-tag="비틀비틀">#비틀비틀</span>
+              <span class="tag-pill" data-tag="놀이터">#놀이터</span>
+              <span class="tag-pill" data-tag="집">#집</span>
+              <span class="tag-pill" data-tag="거울">#거울</span>
+              <span class="tag-pill" data-tag="온스테이지">#온스테이지</span>
+            </div>
+
+            <div class="sort-box">
+              <label for="sortSelect"><i class="fa-solid fa-arrow-down-short-wide"></i> 정렬:</label>
+              <select id="sortSelect">
+                <option value="newest">최신순</option>
+                <option value="popular">추천/인기순</option>
+                <option value="title">제목순</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Grid Section -->
+    <section class="videos-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="sectionTitle">
+            <i class="fa-solid fa-list-ul highlight-icon"></i> 전체 영상 (<span id="resultsCount">0</span>)
+          </h2>
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridViewBtn" title="그리드 뷰">
+              <i class="fa-solid fa-border-all"></i>
+            </button>
+            <button class="view-btn" id="listViewBtn" title="리스트 뷰">
+              <i class="fa-solid fa-list"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid">
+          <!-- Video Cards will be rendered dynamically by JavaScript -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon"><i class="fa-solid fa-film"></i></div>
+          <h3>조건에 맞는 영상이 없습니다.</h3>
+          <p>검색어나 필터를 변경해 보거나 새로운 영상 URL을 직접 추가해 보세요!</p>
+          <button class="btn btn-primary" id="emptyAddBtn"><i class="fa-solid fa-plus"></i> 새 영상 등록하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Video Player Modal -->
+  <div class="modal" id="playerModal" tabindex="-1">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content glass-card">
+        <button class="modal-close" id="closePlayerModalBtn" aria-label="닫기">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-body player-modal-body">
+          <div class="player-container">
+            <div class="iframe-wrapper">
+              <iframe id="youtubeIframe" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div class="player-info">
+              <div class="player-title-row">
+                <h3 class="player-title" id="modalVideoTitle">영상 제목</h3>
+                <button class="fav-toggle-btn" id="modalFavBtn">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="player-meta">
+                <span class="badge" id="modalVideoCategory">카테고리</span>
+                <span class="meta-item" id="modalVideoDate"><i class="fa-regular fa-calendar"></i> 날짜</span>
+                <span class="meta-item" id="modalVideoViews"><i class="fa-regular fa-eye"></i> 조회수</span>
+              </div>
+              <p class="player-desc" id="modalVideoDesc">영상 설명</p>
+              
+              <div class="player-actions">
+                <button class="btn btn-sm btn-glass" id="modalLyricsBtn" style="display:none;">
+                  <i class="fa-solid fa-align-left"></i> 이 곡 가사 보기
+                </button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-yt" id="modalYtLink">
+                  <i class="fa-brands fa-youtube"></i> 유튜브 앱에서 열기
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="playlist-sidebar">
+            <h4 class="sidebar-title"><i class="fa-solid fa-forward-step"></i> 관련 추천 영상</h4>
+            <div class="playlist-items" id="playlistItems">
+              <!-- Sidebar queue items -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lyrics Modal -->
+  <div class="modal" id="lyricsModal" tabindex="-1">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-content glass-card">
+        <button class="modal-close" id="closeLyricsModalBtn" aria-label="닫기">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-header">
+          <h3 class="modal-title" id="lyricsSongTitle"><i class="fa-solid fa-music"></i> 곡 가사</h3>
+          <span class="badge badge-accent" id="lyricsSongSub">HANRORO</span>
+        </div>
+        <div class="modal-body lyrics-body">
+          <pre id="lyricsContent">가사를 불러오는 중...</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Video Modal -->
+  <div class="modal" id="addModal" tabindex="-1">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content glass-card">
+        <button class="modal-close" id="closeAddModalBtn" aria-label="닫기">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-header">
+          <h3 class="modal-title"><i class="fa-solid fa-plus-circle"></i> 나만의 한로로 영상 추가</h3>
+        </div>
+        <div class="modal-body">
+          <form id="addVideoForm">
+            <div class="form-group">
+              <label for="addYtUrl">유튜브 영상 URL 또는 Video ID <span class="text-danger">*</span></label>
+              <input type="text" id="addYtUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=... 또는 ID" required>
+              <small class="form-help">유튜브 링크를 복사해 넣으면 자동으로 영상 정보와 썸네일을 생성합니다.</small>
+            </div>
+            <div class="form-group">
+              <label for="addTitle">영상 제목 <span class="text-danger">*</span></label>
+              <input type="text" id="addTitle" class="form-control" placeholder="예: [LIVE] 한로로 - 곡제목 (무대명)" required>
+            </div>
+            <div class="form-group">
+              <label for="addCategory">카테고리</label>
+              <select id="addCategory" class="form-control">
+                <option value="mv">공식 뮤직비디오 (MV)</option>
+                <option value="live" selected>라이브 & 무대</option>
+                <option value="interview">비하인드 & 인터뷰</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="addDesc">간단 설명 (선택)</label>
+              <textarea id="addDesc" class="form-control" rows="2" placeholder="영상에 대한 설명이나 느낌을 적어보세요."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-glass" id="cancelAddBtn">취소</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> 저장하기</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <p class="footer-logo">HANRORO FAN ARCHIVE</p>
+        <p class="footer-copy">본 웹 앱은 한로로(HANRORO) 팬들을 위해 제작된 순수 클라이언트 아카이브입니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@hanroro6055" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a>
+        <a href="https://www.instagram.com/hanroro_/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
